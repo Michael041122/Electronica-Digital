@@ -3,6 +3,9 @@ set -e
 
 echo "Iniciando preparación para producción de Electrónica Digital MX..."
 
+# Generar APP_KEY si no existe (crítico para que Laravel arranque)
+php artisan key:generate --force
+
 # Solo crear SQLite si DB_CONNECTION es sqlite
 if [ "${DB_CONNECTION:-mysql}" = "sqlite" ]; then
     DB_FILE="${DB_DATABASE:-/var/www/html/database/database.sqlite}"
