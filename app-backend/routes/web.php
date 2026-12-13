@@ -75,7 +75,5 @@ Route::get('/debug', function () {
         'env' => app()->environment(),
         'app_key_set' => !empty(config('app.key')),
         'app_url' => config('app.url'),
-        'db_host' => config('database.connections.mysql.host'),
-        'db_name' => config('database.connections.mysql.database'),
     ]);
 });
