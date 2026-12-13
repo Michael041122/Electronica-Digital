@@ -66,3 +66,21 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'no-cache', 'role:ad
     // Documentación del Sistema Integrada en Panel
     Route::get('/documentacion', [DocumentationController::class, 'index'])->name('docs');
 });
+
+// Debug temporal: muestra estado de APP_KEY, DB, APP_URL, entorno
+Route::get('/debug', function () {
+    try {
+        \Illuminate\Support\Facades\DB::connection()->getPdo();
+        return response()->json([
+            'app_key' => config('app.key') ? 'SET' : 'MISSING',
+            'app_url' => config('app.url'),
+            'db' => 'connected',
+            'env' => app()->environment(),
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString(),
+        ], 500);
+    }
+});
