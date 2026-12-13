@@ -67,20 +67,15 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'no-cache', 'role:ad
     Route::get('/documentacion', [DocumentationController::class, 'index'])->name('docs');
 });
 
-// Debug temporal: muestra estado de APP_KEY, DB, APP_URL, entorno
+// Debug temporal: muestra estado básico sin tocar DB ni config compleja
 Route::get('/debug', function () {
-    try {
-        \Illuminate\Support\Facades\DB::connection()->getPdo();
-        return response()->json([
-            'app_key' => config('app.key') ? 'SET' : 'MISSING',
-            'app_url' => config('app.url'),
-            'db' => 'connected',
-            'env' => app()->environment(),
-        ]);
-    } catch (\Throwable $e) {
-        return response()->json([
-            'error' => $e->getMessage(),
-            'trace' => $e->getTraceAsString(),
-        ], 500);
-    }
+    return response()->json([
+        'php_version' => PHP_VERSION,
+        'laravel_version' => app()->version(),
+        'env' => app()->environment(),
+        'app_key_set' => !empty(config('app.key')),
+        'app_url' => config('app.url'),
+        'db_host' => config('database.connections.mysql.host'),
+        'db_name' => config('database.connections.mysql.database'),
+    ]);
 });
