@@ -25,4 +25,9 @@ class QuoteLead extends Model
     {
         return $this->belongsTo(ProductKit::class);
     }
+
+    public function quotations()
+    {
+        return $this->hasMany(Quotation::class);
+    }
 }

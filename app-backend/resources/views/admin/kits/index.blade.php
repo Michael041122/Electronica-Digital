@@ -14,9 +14,19 @@
                     Administra los paquetes y soluciones de videovigilancia visibles en el cotizador interactivo.
                 </p>
             </div>
-            <a href="{{ route('admin.kits.create') }}" class="btn btn-primary">
-                <i class="fa-solid fa-plus"></i> Registrar Nuevo Kit
-            </a>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                @if(auth()->user()?->isAdmin())
+                    <a href="{{ route('admin.datos.export', ['dataset' => 'product_kits', 'format' => 'xlsx']) }}" class="btn btn-secondary">
+                        <i class="fa-solid fa-file-excel"></i> Exportar Excel
+                    </a>
+                    <a href="{{ route('admin.datos.index') }}" class="btn btn-secondary">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Importar
+                    </a>
+                @endif
+                <a href="{{ route('admin.kits.create') }}" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> Registrar Nuevo Kit
+                </a>
+            </div>
         </div>
 
         <div class="table-responsive">

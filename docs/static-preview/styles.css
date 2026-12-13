@@ -111,6 +111,15 @@ ul {
     color: var(--white);
 }
 
+.nav-brand-logo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .brand-name {
     font-family: var(--font-accent);
     font-weight: 800;
@@ -225,6 +234,15 @@ ul {
     font-size: 1.5rem;
     color: var(--text-heading);
     cursor: pointer;
+}
+
+.package-line:focus-visible,
+.nav-link:focus-visible,
+.mobile-toggle:focus-visible,
+.pill-btn:focus-visible,
+.dropdown-toggle:focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 2px;
 }
 
 /* 2. HERO SECTION - Réplica Exacta de la franja azul de la imagen de referencia */
@@ -544,6 +562,45 @@ ul {
     border-color: var(--brand-blue);
 }
 
+.catalog-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 340px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-heading);
+    background-color: var(--white);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--brand-blue);
+}
+
+.search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    color: var(--text-heading);
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 0;
+}
+
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -778,29 +835,77 @@ ul {
     font-size: 0.8rem;
 }
 
-/* BOTÓN FLOTANTE DE WHATSAPP */
-.floating-whatsapp-btn {
+/* BOTONES FLOTANTES DE REDES SOCIALES (WHATSAPP, FACEBOOK, INSTAGRAM) */
+.floating-social-group {
     position: fixed;
     bottom: 25px;
     right: 25px;
-    width: 60px;
-    height: 60px;
-    background-color: var(--whatsapp-green);
-    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2000;
+}
+
+.floating-social-btn {
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
-    box-shadow: 0 4px 20px rgba(0, 214, 85, 0.4);
-    z-index: 2000;
-    transition: transform 0.2s ease;
+    color: var(--white);
+    font-size: 1.5rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.2s ease;
+    text-decoration: none;
 }
 
-.floating-whatsapp-btn:hover {
-    transform: scale(1.1);
-    background-color: var(--whatsapp-green-hover);
+.floating-social-btn.floating-whatsapp {
+    width: 58px;
+    height: 58px;
+    font-size: 1.9rem;
+    background-color: var(--whatsapp-green);
+    box-shadow: 0 4px 20px rgba(0, 214, 85, 0.45);
 }
+
+.floating-social-btn.floating-facebook {
+    background-color: #1877F2;
+    box-shadow: 0 4px 18px rgba(24, 119, 242, 0.35);
+}
+
+.floating-social-btn.floating-instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    box-shadow: 0 4px 18px rgba(214, 36, 159, 0.35);
+}
+
+.floating-social-btn:hover {
+    transform: scale(1.15);
+}
+
+/* BOTONES SOCIALES EN FOOTER */
+.footer-social-links {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+}
+
+.footer-social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+    text-decoration: none;
+}
+
+.footer-social-btn.fb { background-color: #1877F2; }
+.footer-social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.footer-social-btn.wa { background-color: var(--whatsapp-green); }
+.footer-social-btn:hover { transform: translateY(-3px); }
 
 /* RESPONSIVE */
 @media (max-width: 992px) {
@@ -818,6 +923,9 @@ ul {
 @media (max-width: 768px) {
     .nav-menu {
         display: none;
+    }
+    .nav-menu.active {
+        display: flex;
     }
     .mobile-toggle {
         display: block;

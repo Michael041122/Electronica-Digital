@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -20,6 +20,7 @@
         <div class="container navbar-container">
             <a href="#" class="brand-logo">
                 <div class="logo-eye-icon">
+                    <img src="../../logos electronica1.jpg" alt="Electrónica Digital MX" class="nav-brand-logo">
                     <i class="fa-solid fa-eye"></i>
                     <div class="eye-pulse"></div>
                 </div>
@@ -34,23 +35,14 @@
                 
                 <!-- Dropdown de Servicios Estilo VideoConfianza -->
                 <div class="nav-dropdown">
-                    <a href="#servicios" class="nav-link dropdown-toggle">
+                    <a href="#servicios" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
                         Servicios <i class="fa-solid fa-chevron-down"></i>
                     </a>
                     <div class="dropdown-menu">
                         <a href="#cotizador" class="dropdown-item" onclick="filterCategory('cctv')">Cámaras de Seguridad</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('dvr')">DVR y NVR</a>
                         <a href="#cotizador" class="dropdown-item" onclick="filterCategory('acceso')">Control de Acceso</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('videoportero')">Video Porteros</a>
                         <a href="#cotizador" class="dropdown-item" onclick="filterCategory('alarmas')">Sistemas de Alarma</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('redes')">Cableado Estructurado</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('voip')">VoIP y PBX</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('gps')">GPS y Rastreo Vehicular</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('solares')">Paneles Solares</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('led')">Iluminación LED</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('climas')">Aires Acondicionados</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('torniquetes')">Torniquetes</a>
-                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('av')">Integración AV</a>
+                        <a href="#cotizador" class="dropdown-item" onclick="filterCategory('redes')">Redes & VoIP</a>
                     </div>
                 </div>
 
@@ -60,7 +52,7 @@
             </nav>
 
             <div class="nav-actions">
-                <a href="https://wa.me/527227060068?text=Hola,%20me%20gustaría%20solicitar%20una%20cotización" target="_blank" class="btn btn-whatsapp-header">
+                <a href="https://wa.me/527227060068?text=Hola,%20me%20gustaría%20solicitar%20una%20cotización" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-header">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </a>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">
@@ -79,7 +71,7 @@
                 Instalamos y vendemos sistemas de cámaras, control de acceso, alarmas, redes y más. Técnicos certificados con más de 15 años de experiencia.
             </p>
             <div class="hero-cta-buttons">
-                <a href="https://wa.me/527227060068?text=Hola,%20me%20interesa%20cotizar%20un%20sistema%20de%20seguridad%20para%20mi%20inmueble" target="_blank" class="btn btn-hero-whatsapp">
+                <a href="https://wa.me/527227060068?text=Hola,%20me%20interesa%20cotizar%20un%20sistema%20de%20seguridad%20para%20mi%20inmueble" target="_blank" rel="noopener noreferrer" class="btn btn-hero-whatsapp">
                     <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
                 </a>
                 <a href="#cotizador" class="btn btn-hero-catalog">
@@ -135,28 +127,28 @@
                         <h3>Cámaras para Hogar</h3>
                     </div>
                     <div class="sector-card-body">
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Básico - 2 Cámaras Hogar', 'Consultar', '2 Cámaras + DVR + Disco 1TB + Instalación')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Básico - 2 Cámaras Hogar', 'Consultar', '2 Cámaras + DVR + Disco 1TB + Instalación')">
                             <div>
                                 <strong>Básico — 2 cámaras</strong>
                                 <small>Casas pequeñas · 1 zona crítica</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Estándar - 4 Cámaras Hogar', 'Consultar', '4 Cámaras + DVR + Disco 1TB + Instalación')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Estándar - 4 Cámaras Hogar', 'Consultar', '4 Cámaras + DVR + Disco 1TB + Instalación')">
                             <div>
                                 <strong>Estándar — 4 cámaras</strong>
                                 <small>Casa media · cochera + perímetro</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Premium - 8 Cámaras Hogar', 'Consultar', '8 Cámaras + DVR + Disco 2TB + Instalación')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Premium - 8 Cámaras Hogar', 'Consultar', '8 Cámaras + DVR + Disco 2TB + Instalación')">
                             <div>
                                 <strong>Premium — 8 cámaras</strong>
                                 <small>Casa grande · cobertura total</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Residencial Plus - 16 Cámaras', 'Consultar', '16 Cámaras + DVR/NVR + Instalación')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Residencial Plus - 16 Cámaras', 'Consultar', '16 Cámaras + DVR/NVR + Instalación')">
                             <div>
                                 <strong>Residencial Plus — 16+</strong>
                                 <small>Residenciales · jardín y patios</small>
@@ -177,28 +169,28 @@
                         <h3>Cámaras para Comercio</h3>
                     </div>
                     <div class="sector-card-body">
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Tienda - 4 Cámaras', 'Consultar', '4 Cámaras Full HD + DVR + Monitoreo Celular')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Tienda - 4 Cámaras', 'Consultar', '4 Cámaras Full HD + DVR + Monitoreo Celular')">
                             <div>
                                 <strong>Tienda — 4 cámaras</strong>
                                 <small>Punto de venta + entrada</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Oficina - 6 Cámaras', 'Consultar', '6 Cámaras + DVR + Disco 2TB')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Oficina - 6 Cámaras', 'Consultar', '6 Cámaras + DVR + Disco 2TB')">
                             <div>
                                 <strong>Oficina — 6 cámaras</strong>
                                 <small>Áreas comunes + accesos</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Bodega - 8 Cámaras', 'Consultar', '8 Cámaras Exterior IP67 + DVR')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Bodega - 8 Cámaras', 'Consultar', '8 Cámaras Exterior IP67 + DVR')">
                             <div>
                                 <strong>Bodega — 8 cámaras</strong>
                                 <small>Perímetro + interior</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Kit Cadena - 16+ Cámaras', 'Consultar', '16+ Cámaras IP + NVR Corporativo')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Kit Cadena - 16+ Cámaras', 'Consultar', '16+ Cámaras IP + NVR Corporativo')">
                             <div>
                                 <strong>Cadena — 16+ cámaras</strong>
                                 <small>Multi-sucursal con monitoreo</small>
@@ -219,28 +211,28 @@
                         <h3>Sistemas Industriales</h3>
                     </div>
                     <div class="sector-card-body">
-                        <div class="package-line" onclick="sendWhatsAppQuote('Nave Industrial - 8 Cámaras IP', 'Consultar', '8 Cámaras IP PoE + NVR Nivel Industrial')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Nave Industrial - 8 Cámaras IP', 'Consultar', '8 Cámaras IP PoE + NVR Nivel Industrial')">
                             <div>
                                 <strong>Nave — 8 cámaras</strong>
                                 <small>Perímetro + área de carga</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Planta Industrial - 16 Cámaras IP', 'Consultar', '16 Cámaras IP 4K + NVR Industrial')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Planta Industrial - 16 Cámaras IP', 'Consultar', '16 Cámaras IP 4K + NVR Industrial')">
                             <div>
                                 <strong>Planta — 16 cámaras</strong>
                                 <small>Producción + accesos + patios</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Sistema Térmico / PTZ Industrial', 'Consultar', 'Cámaras Térmicas PTZ 360 + Analítica')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Sistema Térmico / PTZ Industrial', 'Consultar', 'Cámaras Térmicas PTZ 360 + Analítica')">
                             <div>
                                 <strong>Industrial Premium</strong>
                                 <small>Térmicas + PTZ + control acceso</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Centro de Monitoreo NVR', 'Consultar', 'Servidor NVR + Videowall + Monitoreo')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Centro de Monitoreo NVR', 'Consultar', 'Servidor NVR + Videowall + Monitoreo')">
                             <div>
                                 <strong>Centro de monitoreo</strong>
                                 <small>Cuarto de control y NVR de alta capacidad</small>
@@ -261,28 +253,28 @@
                         <h3>Control de Acceso</h3>
                     </div>
                     <div class="sector-card-body">
-                        <div class="package-line" onclick="sendWhatsAppQuote('Videoportero IP HD', 'Consultar', 'Frente de Calle IP + Monitor 7 pulg + App Celular')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Videoportero IP HD', 'Consultar', 'Frente de Calle IP + Monitor 7 pulg + App Celular')">
                             <div>
                                 <strong>Videoportero IP</strong>
                                 <small>Pantalla + audio bidireccional</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Cerradura Inteligente / Biométrica', 'Consultar', 'Huella Dactilar + Código + Tarjeta + App')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Cerradura Inteligente / Biométrica', 'Consultar', 'Huella Dactilar + Código + Tarjeta + App')">
                             <div>
                                 <strong>Cerradura inteligente</strong>
                                 <small>App + huella + código</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Biométrico de Asistencia', 'Consultar', 'Lector Huella/Rostro + Software de Asistencia')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Biométrico de Asistencia', 'Consultar', 'Lector Huella/Rostro + Software de Asistencia')">
                             <div>
                                 <strong>Biométrico</strong>
                                 <small>Huella, rostro o tarjeta</small>
                             </div>
                             <i class="fa-solid fa-chevron-right"></i>
                         </div>
-                        <div class="package-line" onclick="sendWhatsAppQuote('Acceso Vehicular / Torniquetes', 'Consultar', 'Pluma Vehicular + Torniquete Lector Placas')">
+                        <div class="package-line" role="button" tabindex="0" onclick="sendWhatsAppQuote('Acceso Vehicular / Torniquetes', 'Consultar', 'Pluma Vehicular + Torniquete Lector Placas')">
                             <div>
                                 <strong>Acceso vehicular</strong>
                                 <small>Pluma + lector de placas</small>
@@ -307,6 +299,14 @@
                 <p>Haz clic en "Cotizar Kit" para enviar la solicitud de precio e instalación directa a nuestro equipo</p>
             </div>
 
+            <!-- Búsqueda dentro del Catálogo -->
+            <div class="catalog-search" role="search">
+                <input type="search" id="catalogSearch" class="search-input" placeholder="Buscar en el catálogo..." aria-label="Buscar en catálogo">
+                <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Limpiar búsqueda">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+
             <!-- Filtros de Categorías -->
             <div class="filter-pills">
                 <button class="pill-btn active" data-filter="all">Todos los Kits</button>
@@ -322,7 +322,7 @@
                 <div class="product-item" data-category="cctv">
                     <div class="product-badge-tag">Más Solicitado</div>
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80" alt="Kit 4 Cámaras 1080p">
+                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80" loading="lazy" decoding="async" alt="Kit 4 Cámaras 1080p">
                     </div>
                     <div class="product-info">
                         <span class="product-category"><i class="fa-solid fa-video"></i> CCTV Residencial</span>
@@ -349,7 +349,7 @@
                 <div class="product-item" data-category="cctv">
                     <div class="product-badge-tag red">Ideal Negocios</div>
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80" alt="Kit 8 Cámaras 2MP">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80" loading="lazy" decoding="async" alt="Kit 8 Cámaras 2MP">
                     </div>
                     <div class="product-info">
                         <span class="product-category"><i class="fa-solid fa-store"></i> CCTV Comercial</span>
@@ -376,7 +376,7 @@
                 <div class="product-item" data-category="acceso">
                     <div class="product-badge-tag">Tecnología IP</div>
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80" alt="Videoportero IP">
+                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80" loading="lazy" decoding="async" alt="Videoportero IP">
                     </div>
                     <div class="product-info">
                         <span class="product-category"><i class="fa-solid fa-door-open"></i> Control de Acceso</span>
@@ -415,7 +415,7 @@
                     <div class="form-row">
                         <div class="form-field">
                             <label><i class="fa-solid fa-building"></i> Inmueble</label>
-                            <select id="propertyType" class="select-input">
+                            <select id="propertyType" class="select-input" required>
                                 <option value="Casa / Residencial">Casa / Residencial</option>
                                 <option value="Comercio / Tienda">Comercio / Tienda</option>
                                 <option value="Nave Industrial / Bodega">Nave Industrial / Bodega</option>
@@ -424,7 +424,7 @@
                         </div>
                         <div class="form-field">
                             <label><i class="fa-solid fa-video"></i> N° de Cámaras</label>
-                            <select id="cameraCount" class="select-input">
+                            <select id="cameraCount" class="select-input" required>
                                 <option value="2 Cámaras">2 Cámaras</option>
                                 <option value="4 Cámaras" selected>4 Cámaras</option>
                                 <option value="8 Cámaras">8 Cámaras</option>
@@ -434,7 +434,7 @@
                         </div>
                         <div class="form-field">
                             <label><i class="fa-solid fa-tools"></i> Instalación</label>
-                            <select id="needInstallation" class="select-input">
+                            <select id="needInstallation" class="select-input" required>
                                 <option value="Sí, requiero instalación completa en sitio">Sí, requiero instalación en sitio</option>
                                 <option value="Solo requiero equipos preconfigurados">Solo equipos preconfigurados</option>
                             </select>
@@ -464,6 +464,11 @@
                     <p><i class="fa-solid fa-phone"></i> 722 706 0068 | 722 396 7562</p>
                     <p><i class="fa-solid fa-envelope"></i> electronica.digital.toluca@gmail.com</p>
                     <p><i class="fa-solid fa-clock"></i> Lunes a Sábado: 7:00 AM – 4:00 PM</p>
+                </div>
+                <div class="footer-social-links">
+                    <a href="https://www.facebook.com" class="footer-social-btn fb" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" class="footer-social-btn ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/527227060068" class="footer-social-btn wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
 
@@ -501,11 +506,20 @@
         </div>
     </footer>
 
-    <!-- Botón Flotante Verde de WhatsApp (Idéntico a la esquina de las referencias) -->
-    <a href="https://wa.me/527227060068?text=Hola,%20quisiera%20solicitar%20información%20sobre%20sus%20servicios" class="floating-whatsapp-btn" target="_blank" title="Cotizar por WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    <!-- Grupo de Botones Flotantes de Redes Sociales -->
+    <div class="floating-social-group">
+        <a href="https://www.facebook.com" class="floating-social-btn floating-facebook" target="_blank" rel="noopener noreferrer" title="Síguenos en Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com" class="floating-social-btn floating-instagram" target="_blank" rel="noopener noreferrer" title="Síguenos en Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/527227060068?text=Hola,%20quisiera%20solicitar%20información%20sobre%20sus%20servicios" class="floating-social-btn floating-whatsapp" target="_blank" title="Cotizar por WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
 
     <script src="script.js"></script>
 </body>
 </html>
+

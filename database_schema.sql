@@ -99,3 +99,23 @@ INSERT INTO `product_kits` (`category_id`, `name`, `slug`, `badge`, `estimated_p
 (1, 'Kit 4 Cámaras Full HD 1080p', 'kit-4-camaras-full-hd-1080p', 'Más Solicitado', 3850.00, 'DVR 4Ch + Disco 1TB + 4 Cámaras IR + Fuentes y Cableado', 'Kit completo residencial ideal para casas pequeñas o medianas con monitoreo remoto en smartphone.', 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80'),
 (1, 'Kit 8 Cámaras 2MP + Detección Movimiento', 'kit-8-camaras-2mp-deteccion', 'Ideal Negocios', 6950.00, 'DVR 8Ch + Disco 2TB + 8 Cámaras IP67 Metal + Alertas', 'Sistema comercial diseñado para comercios, bodegas y oficinas con cobertura perimetral e interior.', 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80'),
 (2, 'Videoportero IP con Monitor Táctil 7 pulg', 'videoportero-ip-monitor-7-pulgadas', 'Tecnología IP', 4490.00, 'Frente calle HD + Monitor táctil 7p + App Móvil + Apertura chapa', 'Videoportero IP que permite atender desde el teléfono o pantalla y abrir cerraduras eléctricas.', 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80');
+
+CREATE TABLE IF NOT EXISTS solution_packages (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sector VARCHAR(60) NOT NULL,
+  sector_tag VARCHAR(80) NULL,
+  sector_title VARCHAR(150) NULL,
+  sector_icon VARCHAR(60) NULL,
+  card_style VARCHAR(20) NOT NULL DEFAULT 'dark',
+  	itle VARCHAR(150) NOT NULL,
+  short_description VARCHAR(255) NULL,
+  whatsapp_name VARCHAR(150) NULL,
+  whatsapp_details TEXT NULL,
+  price_label VARCHAR(60) NOT NULL DEFAULT 'Consultar',
+  image_url VARCHAR(255) NULL,
+  sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY solution_packages_sector_is_active_sort_order_index (sector, is_active, sort_order)
+) ENGINE=InnoDB;

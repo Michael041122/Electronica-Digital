@@ -8,18 +8,23 @@
 
 Para cumplir con lo estipulado en tu Anteproyecto (Tabla 1: Servidor web *Render* / *Vercel*):
 
-### Opción A: Despliegue en Render (Recomendada para Laravel)
-1. Sube tu código a un repositorio privado de **GitHub**.
-2. Entra a [Render.com](https://render.com) e inicia sesión con GitHub.
-3. Haz clic en **New +** -> **Web Service** y selecciona tu repositorio `ElectronicaDigital`.
-4. Elige **Docker** (Render detectará automáticamente el archivo `Dockerfile` que acabamos de crear) o entorno nativo PHP.
-5. Configura las Variables de Entorno en Render:
-   - `APP_NAME`: `Electrónica Digital MX`
-   - `APP_ENV`: `production`
-   - `APP_KEY`: Copia el valor de tu `.env` local (`base64:...`)
-   - `APP_DEBUG`: `false`
-   - `APP_URL`: `https://tu-subdominio.onrender.com`
-6. Haz clic en **Deploy Web Service**. ¡Listo! Tendrás tu aplicación en línea con certificado SSL gratuito (HTTPS).
+### Opción A: Despliegue 100% Gratuito en Render + TiDB Cloud Serverless (Recomendada)
+1. **Crea la Base de Datos MySQL gratuita (sin tarjeta):**
+   - Crea una cuenta gratuita en **TiDB Cloud** (`tidbcloud.com`) y crea un clúster **Starter / Serverless** (5 GiB gratis, compatible con MySQL).
+   - En el panel de TiDB Cloud, copia los datos de conexión:
+     - `DB_HOST` (ej. `gateway01.us-west-2.prod.aws.tidbcloud.com`)
+     - `DB_PORT`: `4000`
+     - `DB_DATABASE`: `test` (o el nombre de tu base creada en TiDB)
+     - `DB_USERNAME` y `DB_PASSWORD`
+     - `MYSQL_ATTR_SSL_CA`: `/etc/ssl/certs/ca-certificates.crt`
+2. **Sube tu proyecto a GitHub** (`git add .`, `git commit`, `git push`).
+3. **Despliega en Render.com:**
+   - Entra a [Render.com](https://render.com) → **New +** → **Blueprint** (o **Web Service** con Docker) y selecciona tu repositorio `ElectronicaDigital`.
+   - Render leerá automáticamente `render.yaml`, `app-backend/Dockerfile` y `app-backend/docker-entrypoint.sh`.
+   - Cuando Render te solicite las variables marcadas con `sync: false`, pega `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` de TiDB Cloud (y actualiza `APP_URL` con tu URL final `https://tu-servicio.onrender.com`).
+4. **Respaldos y carga masiva en producción:**
+   - Desde el panel `/admin/datos` (**Importar / Exportar BD**), puedes descargar un respaldo completo en Excel (`.xlsx` multi-hoja) o CSV en cualquier momento, y cargar nuevos kits o paquetes sin usar consola ni phpMyAdmin.
+   - *Nota sobre imágenes en plan gratuito:* Como el plan `free` de Render no incluye disco persistente, se recomienda usar URLs externas en el campo **URL de Imagen** al dar de alta kits o paquetes en producción.
 
 ---
 

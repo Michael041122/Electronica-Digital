@@ -573,9 +573,7 @@
         <button type="button" class="doc-tab-trigger" onclick="switchDocTab('tecnica', this)">
             <i class="fa-solid fa-microchip"></i> Memoria Técnica
         </button>
-        <button type="button" class="doc-tab-trigger" onclick="switchDocTab('despliegue', this)">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Guía de Despliegue
-        </button>
+        
     </nav>
 
     <!-- PESTAÑA 1: MANUAL DE USUARIO -->
@@ -622,27 +620,7 @@
         </div>
     </div>
 
-    <!-- PESTAÑA 3: GUÍA DE DESPLIEGUE -->
-    <div id="tab-despliegue" class="doc-pane">
-        <div class="doc-split-layout">
-            <article class="doc-article-card">
-                {!! $deploymentGuide !!}
-            </article>
-
-            <aside class="doc-toc-sidebar" aria-label="Índice de contenido">
-                <div class="doc-toc-title">
-                    <i class="fa-solid fa-list-ul"></i> Índice de Despliegue
-                </div>
-                <ul class="doc-toc-list">
-                    @foreach($deploymentGuideToc as $item)
-                        <li class="doc-toc-item level-{{ $item['level'] }}">
-                            <a href="#{{ $item['slug'] }}">{{ $item['title'] }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            </aside>
-        </div>
-    </div>
+  
 
 </div>
 @endsection

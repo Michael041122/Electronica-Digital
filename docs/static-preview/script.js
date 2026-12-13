@@ -8,6 +8,8 @@ const PHONE_WHATSAPP = '527227060068';
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initCategoryTabs();
+    initPackageLineAccessibility();
+    initCatalogSearch();
 });
 
 /* --------------------------------------------------------------------------
@@ -26,8 +28,37 @@ function initNavigation() {
     // Close mobile menu when clicking outside or clicking link
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
-            if (navMenu.classList.contains('active')) {
+            if (navMenu && navMenu.classList.contains('active')) {
                 navMenu.classList.remove('active');
+            }
+        });
+    });
+
+    // Close mobile menu when clicking outside the menu or pressing Escape
+    document.addEventListener('click', (e) => {
+        if (navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && e.target !== mobileToggle) {
+            navMenu.classList.remove('active');
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (navMenu && navMenu.classList.contains('active') && e.key === 'Escape') {
+            navMenu.classList.remove('active');
+        }
+    });
+
+    document.querySelectorAll('.dropdown-toggle').forEach(link => {
+        link.addEventListener('click', () => {
+            link.setAttribute('aria-expanded', link.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+        });
+    });
+}
+
+function initPackageLineAccessibility() {
+    document.querySelectorAll('.package-line').forEach(line => {
+        line.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                line.click();
             }
         });
     });
@@ -37,8 +68,8 @@ function initNavigation() {
    2. Category Filter Tabs for Products / Kits
    -------------------------------------------------------------------------- */
 function initCategoryTabs() {
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const productCards = document.querySelectorAll('.product-card');
+    const tabButtons = document.querySelectorAll('.pill-btn');
+    const productCards = document.querySelectorAll('.product-item');
 
     tabButtons.forEach(button => {
         button.addEventListener('click', () => {
@@ -51,7 +82,7 @@ function initCategoryTabs() {
             productCards.forEach(card => {
                 const category = card.getAttribute('data-category');
                 if (filterValue === 'all' || category === filterValue) {
-                    card.style.display = 'flex';
+                    card.style.display = '';
                 } else {
                     card.style.display = 'none';
                 }
@@ -61,12 +92,41 @@ function initCategoryTabs() {
 }
 
 function filterCategory(catName) {
-    const targetTab = document.querySelector(`.tab-btn[data-filter="${catName}"]`);
+    const targetTab = document.querySelector(`.pill-btn[data-filter="${catName}"]`);
     if (targetTab) {
         targetTab.click();
     } else {
-        const allTab = document.querySelector('.tab-btn[data-filter="all"]');
+        const allTab = document.querySelector('.pill-btn[data-filter="all"]');
         if (allTab) allTab.click();
+    }
+}
+
+function initCatalogSearch() {
+    const searchInput = document.getElementById('catalogSearch');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    if (!searchInput) return;
+
+    const applyFilter = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        if (clearBtn) {
+            clearBtn.style.display = query ? 'flex' : 'none';
+        }
+        document.querySelectorAll('.product-item').forEach(item => {
+            if (!query) {
+                item.style.display = '';
+                return;
+            }
+            item.style.display = item.textContent.toLowerCase().includes(query) ? '' : 'none';
+        });
+    };
+
+    searchInput.addEventListener('input', applyFilter);
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            applyFilter();
+        });
     }
 }
 
@@ -94,23 +154,6 @@ Hola, me interesa este paquete. ¿Podrían brindarme información adicional e in
 }
 
 /**
- * Enviar mensaje de cotización de rápida selección de categoría
- */
-function openQuickQuote(itemName) {
-    const message = 
-`*COTIZACIÓN RÁPIDA - ELECTRÓNICA DIGITAL MX* 🛡️
-
-*Interés:* ${itemName}
-
-Hola, requiero informes y cotización técnica sobre este kit/servicio para mi propiedad.`;
-
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${PHONE_WHATSAPP}?text=${encodedMessage}`;
-    
-    window.open(whatsappUrl, '_blank');
-}
-
-/**
  * Manejo de Formulario Personalizado del Cotizador Interactivo
  */
 function handleCustomKitSubmit(event) {
@@ -119,7 +162,6 @@ function handleCustomKitSubmit(event) {
     const property = document.getElementById('propertyType').value;
     const cameras = document.getElementById('cameraCount').value;
     const installation = document.getElementById('needInstallation').value;
-    const extra = document.getElementById('extraService').value;
 
     const message = 
 `*COTIZACIÓN A LA MEDIDA - ELECTRÓNICA DIGITAL MX* 🛠️
@@ -128,7 +170,6 @@ function handleCustomKitSubmit(event) {
 • *Tipo de Propiedad:* ${property}
 • *Número de Cámaras:* ${cameras}
 • *Instalación:* ${installation}
-• *Servicio Adicional:* ${extra}
 
 Hola, armé esta configuración en su sitio web. ¿Podrían apoyarme con el presupuesto exacto?`;
 
@@ -138,25 +179,3 @@ Hola, armé esta configuración en su sitio web. ¿Podrían apoyarme con el pres
     window.open(whatsappUrl, '_blank');
 }
 
-/**
- * Manejo del Formulario de Contacto Rápido en la sección de Ubicación
- */
-function handleQuickFormSubmit(event) {
-    event.preventDefault();
-
-    const name = document.getElementById('qName').value;
-    const phone = document.getElementById('qPhone').value;
-    const msg = document.getElementById('qMsg').value;
-
-    const message = 
-`*MENSAJE DE CONTACTO WEB - ELECTRÓNICA DIGITAL MX* 📩
-
-• *Nombre:* ${name}
-• *Teléfono:* ${phone}
-• *Consulta:* ${msg}`;
-
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${PHONE_WHATSAPP}?text=${encodedMessage}`;
-
-    window.open(whatsappUrl, '_blank');
-}

@@ -283,3 +283,18 @@ Hola, configuré este paquete en su sitio web y deseo una cotización personaliz
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/${COMPANY_PHONE}?text=${encoded}`, '_blank');
 }
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.package-line[data-wa-name]').forEach(line => {
+        const quote = () => sendWhatsAppQuote(
+            line.getAttribute('data-wa-name'),
+            line.getAttribute('data-wa-price') || 'Consultar',
+            line.getAttribute('data-wa-details') || ''
+        );
+        line.addEventListener('click', quote);
+        line.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); quote(); }
+        });
+    });
+});

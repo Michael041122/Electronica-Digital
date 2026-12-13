@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel de Control | Electrónica Digital MX')</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <!-- Google Fonts -->
@@ -649,6 +650,11 @@
                             <i class="fa-solid fa-boxes-stacked"></i> Kits de Seguridad
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('admin.paquetes.index') }}" class="{{ request()->routeIs('admin.paquetes.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-screwdriver-wrench"></i> Paquetes a tu Medida
+                        </a>
+                    </li>
                 </ul>
             </div>
 
@@ -660,6 +666,18 @@
                             <i class="fa-solid fa-user-shield"></i> Modificar Datos
                         </a>
                     </li>
+                    @if(auth()->user()?->isAdmin())
+                        <li>
+                            <a href="{{ route('admin.usuarios.index') }}" class="{{ request()->routeIs('admin.usuarios.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-users-gear"></i> Usuarios y Roles
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.datos.index') }}" class="{{ request()->routeIs('admin.datos.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-file-excel"></i> Importar / Exportar BD
+                            </a>
+                        </li>
+                    @endif
                     <li>
                         <a href="{{ route('admin.docs') }}" class="{{ request()->routeIs('admin.docs') ? 'active' : '' }}">
                             <i class="fa-solid fa-book-bookmark"></i> Documentación

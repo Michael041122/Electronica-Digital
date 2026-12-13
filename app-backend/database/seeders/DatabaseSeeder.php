@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\User;
 use App\Models\Category;
 use App\Models\ProductKit;
-use App\Models\Service;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -19,6 +18,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Ing. Josué Verónica Pacheco',
                 'password' => Hash::make('Admin2026!'),
+                'role' => User::ROLE_ADMIN,
                 'email_verified_at' => now(),
             ]
         );
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Cámaras de Seguridad (CCTV)',
                 'icon' => 'fa-video',
-                'description' => 'Soluciones en videovigilancia IP y analógica para todo tipo de inmuebles.'
+                'description' => 'Soluciones en videovigilancia IP y analógica para todo tipo de inmuebles.',
             ]
         );
 
@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Control de Acceso',
                 'icon' => 'fa-id-card',
-                'description' => 'Videoporteros, cerraduras inteligentes y control biométrico.'
+                'description' => 'Videoporteros, cerraduras inteligentes y control biométrico.',
             ]
         );
 
@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Sistemas de Alarma',
                 'icon' => 'fa-bell',
-                'description' => 'Alarmas inteligentes inalámbricas sin pagos mensuales.'
+                'description' => 'Alarmas inteligentes inalámbricas sin pagos mensuales.',
             ]
         );
 
@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Redes y Telecomunicaciones',
                 'icon' => 'fa-network-wired',
-                'description' => 'Cableado estructurado Cat6, fibra y telefonía IP.'
+                'description' => 'Cableado estructurado Cat6, fibra y telefonía IP.',
             ]
         );
 
@@ -74,10 +74,10 @@ class DatabaseSeeder extends Seeder
                 'features' => [
                     'Visualización remota en Smartphone',
                     'Visión nocturna infrarroja 20 metros',
-                    'Garantía y soporte técnico en Toluca'
+                    'Garantía y soporte técnico en Toluca',
                 ],
                 'includes_installation' => true,
-                'is_active' => true
+                'is_active' => true,
             ]
         );
 
@@ -94,10 +94,10 @@ class DatabaseSeeder extends Seeder
                 'features' => [
                     'Notificaciones de movimiento a la App',
                     'Respaldo prolongado de video',
-                    'Cobertura total de interior y exterior'
+                    'Cobertura total de interior y exterior',
                 ],
                 'includes_installation' => true,
-                'is_active' => true
+                'is_active' => true,
             ]
         );
 
@@ -114,11 +114,14 @@ class DatabaseSeeder extends Seeder
                 'features' => [
                     'Atiende llamadas de tu puerta desde tu teléfono',
                     'Integración con cerradura eléctrica',
-                    'Cámara HD con ángulo ultra amplio'
+                    'Cámara HD con ángulo ultra amplio',
                 ],
                 'includes_installation' => true,
-                'is_active' => true
+                'is_active' => true,
             ]
         );
+
+        // 3. Paquetes de Instalación y Equipamiento (SOLUCIONES A TU MEDIDA)
+        $this->call(SolutionPackageSeeder::class);
     }
 }
