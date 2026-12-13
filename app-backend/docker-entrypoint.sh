@@ -3,6 +3,12 @@ set -e
 
 echo "Iniciando preparación para producción de Electrónica Digital MX..."
 
+# Crear .env desde .env.example si no existe (necesario para key:generate)
+if [ ! -f /var/www/html/.env ]; then
+    cp /var/www/html/.env.example /var/www/html/.env
+    echo "Archivo .env creado desde .env.example"
+fi
+
 # Generar APP_KEY si no existe (crítico para que Laravel arranque)
 php artisan key:generate --force
 
