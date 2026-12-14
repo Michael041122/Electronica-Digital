@@ -71,3 +71,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'no-cache', 'role:ad
 Route::get('/debug', function () {
     return response('OK', 200, ['Content-Type' => 'text/plain']);
 });
+
+// Test route outside admin middleware
+Route::get('/test', function () {
+    return 'OK';
+});
