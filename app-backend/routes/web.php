@@ -67,22 +67,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'no-cache', 'role:ad
     Route::get('/documentacion', [DocumentationController::class, 'index'])->name('docs');
 });
 
-// Debug temporal: captura cualquier error y lo devuelve como JSON
+// Debug ultra-simple: sin helpers de Laravel
 Route::get('/debug', function () {
-    try {
-        return response()->json([
-            'php_version' => PHP_VERSION,
-            'laravel_version' => app()->version(),
-            'env' => app()->environment(),
-            'app_key_set' => !empty(config('app.key')),
-            'app_url' => config('app.url'),
-        ]);
-    } catch (\Throwable $e) {
-        return response()->json([
-            'error' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine(),
-            'trace' => $e->getTraceAsString(),
-        ], 500);
-    }
+    return response('OK', 200, ['Content-Type' => 'text/plain']);
 });

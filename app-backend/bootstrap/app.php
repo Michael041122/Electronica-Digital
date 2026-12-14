@@ -19,9 +19,6 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        // Confianza en Proxies para SSL/HTTPS detrás de Render
-        $middleware->trustProxies(at: '*');
-
         // Alias de Middleware Anti-Caché para Sesión de Administrador
         $middleware->alias([
             'no-cache' => PreventBackHistory::class,

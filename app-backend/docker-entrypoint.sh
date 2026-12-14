@@ -26,6 +26,11 @@ fi
 mkdir -p /var/www/html/storage/app/public /var/www/html/storage/framework/cache /var/www/html/storage/framework/sessions /var/www/html/storage/framework/views /var/www/html/storage/logs
 php artisan storage:link --force || true
 
+# Limpiar cachés previos por si acaso
+php artisan config:clear || true
+php artisan route:clear || true
+php artisan view:clear || true
+
 # Ejecutar migraciones y seeders idempotentes
 php artisan migrate --force
 php artisan db:seed --force
