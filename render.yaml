@@ -21,9 +21,9 @@ services:
       - key: PORT
         value: "8000"
       - key: SESSION_DRIVER
-        value: database
+        value: file
       - key: CACHE_STORE
-        value: database
+        value: file
       - key: DB_CONNECTION
         value: mysql
       - key: DB_PORT
