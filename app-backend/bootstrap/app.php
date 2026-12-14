@@ -9,18 +9,24 @@ use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
-    ->withRouting(
-        web: __DIR__.'/../routes/web.php',
-        commands: __DIR__.'/../routes/console.php',
-        health: '/up',
-    )
+    ->withRouting(function () {
+        Route::middleware('web')
+            ->group(__DIR__.'/../routes/web.php');
+
+        Route::get('/test', function () {
+            return 'OK';
+        });
+
+        Route::get('/up', function () {
+            return 'OK';
+        });
+    })
+    ->withCommands(__DIR__.'/../routes/console.php')
     ->withMiddleware(function (Middleware $middleware): void {
-        // Encabezados de Seguridad para Producción
         $middleware->web(append: [
             AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        // Alias de Middleware Anti-Caché para Sesión de Administrador
         $middleware->alias([
             'no-cache' => PreventBackHistory::class,
             'role' => RoleMiddleware::class,
@@ -28,10 +34,4 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
-    })
-    ->withRouting(function () {
-        Route::get('/test', function () {
-            return 'OK';
-        });
-    })
-    ->create();
+    })->create();
